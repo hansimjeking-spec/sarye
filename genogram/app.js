@@ -3381,8 +3381,11 @@ function buildStructuredDraft(text, fileName) {
   var siblingCount = people.filter(function(p) { return p.role === "sibling"; }).length;
   if (!father && siblingCount) father = add("부","parent","male",390,170,{deceased:parentsDeceased});
   if (!mother && siblingCount) mother = add("모","parent","female",650,170,{deceased:parentsDeceased});
-  if (!childPeople.length && /(?:딸|자녀)(?:이|과|의|는|가|도|에게)?/.test(flat)) {
-    childPeople.push(add("딸","child","female",500,650,{supportMemo:"문서 상담내용에 딸이 언급됨."}));
+  var explicitChildCue = /(?:딸|아들)(?:이|은|는|가|을|를|과|와|에게|도|의)?|자녀\s*(?:이|은|는|가|을|를|과|와|에게|도|의)/.test(flat);
+  if (!childPeople.length && explicitChildCue) {
+    var childLabel = /딸/.test(flat) ? "딸" : (/아들/.test(flat) ? "아들" : "자녀");
+    var childGender = childLabel === "딸" ? "female" : (childLabel === "아들" ? "male" : "other");
+    childPeople.push(add(childLabel,"child",childGender,500,650,{supportMemo:"문서 상담내용에 "+childLabel+" 관련 내용이 언급됨."}));
   }
   if (!childPeople.some(function(person) { return /의붓아들|배우자의\s*아들/.test(person.relation || person.name); }) && /의붓아들|배우자의\s*아들/.test(flat)) {
     childPeople.push(add("의붓아들","child","male",650,650,{relation:"의붓아들",childType:"step"}));
