@@ -3440,6 +3440,7 @@ function buildStructuredDraft(text, fileName) {
   if(/신백동\s*행정복지센터/.test(flat)) resource(client,"info","신백동행정복지센터","기초생활보장·장애인활동지원 상담.");
   if(/제천종합사회복지관/.test(flat)) resource(client,"care","제천종합사회복지관","밑반찬 지원 및 공적서비스 연계.");
   if(/연세푸른정형외과/.test(flat)) resource(client,"care","연세푸른정형외과","허리디스크·고관절 진료 및 재활치료.");
+  if(/고향\s*친구/.test(flat)) resource(client,"emotional","고향 친구","제천 소재 병원 행정팀 근무. 연락을 유지하며 입원·치료와 주거 마련을 도움.");
   if(/박재균/.test(flat)) resource(client,"info","박재균","상담·안부 확인 관련 자원.");
   client.supportMemo="비고·상담내용: "+(/독거/.test(flat)?"독거 생활. ":"")+"인테이크지의 상담·평가 내용을 원문과 대조해 확인해 주세요.";
   return normalizeState({version:9,title:clientName+" 가계도",selectedId:"client",selectedResourceId:null,selectedLinkId:null,people:people,familyGroups:groups,households:households,links:[],source:{fileName:fileName,method:"unified-document-parser",draftVersion:2,warnings:["가족표와 상담내용을 통합해 만든 초안입니다. 인물·관계·동거 여부·지원 내용은 원문과 대조해 주세요."]}});
