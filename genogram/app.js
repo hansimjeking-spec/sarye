@@ -3284,7 +3284,16 @@ function buildStructuredDraft(text, fileName) {
   function add(name, role, gender, x, y, opts) {
     opts = opts || {};
     var key = role + "::" + name;
-    if (seen[key]) return seen[key];
+    if (seen[key]) {
+      var existing = seen[key];
+      if (opts.relation) existing.relation = opts.relation;
+      if (opts.deceased) existing.deceased = true;
+      if (opts.deathYear) existing.deathYear = opts.deathYear;
+      if (opts.deathYearUnknown) existing.deathYearUnknown = true;
+      if (opts.supportMemo) existing.supportMemo = opts.supportMemo;
+      if (opts.childType && existing.role === "child") existing.childType = opts.childType;
+      return existing;
+    }
     var p = {
       id: opts.id || uid(), name: name, role: role, gender: gender || "other",
       genderUnknown: !gender || gender === "other", generation: roles[role].generation,
